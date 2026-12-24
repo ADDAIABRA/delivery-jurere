@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Independente — Jurerê Internacional | Dashboard</title>
+  <meta name="description" content="Painel executivo consolidado com ranking das 12 soluções, distribuição de notas, comparação entre restaurantes, relatório individual e exportação CSV/JSON/PDF.">
+  <meta property="og:title" content="Dashboard de Resultados — Delivery Independente Jurerê">
+  <meta property="og:description" content="Acompanhe em tempo real quais iniciativas de delivery independente têm maior adesão em Jurerê Internacional.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- HEADER STICKY -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Delivery Independente — Jurerê Internacional, página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v14"></path>
+            <path d="M14 8h4l3 4v5h-3"></path>
+            <circle cx="7.5" cy="17.5" r="2.5"></circle>
+            <circle cx="17.5" cy="17.5" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Delivery <span>Independente</span></span>
+          <span class="brand-sub">Jurerê Internacional</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">O Problema</a>
+        <a href="solucoes.html" class="nav-link">Soluções</a>
+        <a href="dashboard.html" class="nav-link is-active" aria-current="page">Dashboard</a>
+        <a href="solucoes.html#avaliacao" class="btn btn-primary btn-sm nav-cta-mobile">Avaliar propostas</a>
+      </nav>
+
+      <a href="solucoes.html#avaliacao" class="btn btn-primary btn-sm header-cta">Avaliar propostas</a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu de navegação">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="system-banners"></div>
+
+  <main id="conteudo-principal" class="section" style="padding-top:clamp(1.75rem,3.5vw,2.75rem);">
+    <div class="container">
+      <!-- CABEÇALHO EXCLUSIVO DE IMPRESSÃO / PDF -->
+      <div class="print-only">
+        <h1 style="font-size:18pt;color:#C62828;">Relatório Executivo — Delivery Independente (Jurerê Internacional)</h1>
+        <p id="print-report-meta" style="font-size:9.5pt;color:#464038;margin-top:4pt;"></p>
+      </div>
+
+      <!-- CABEÇALHO EXECUTIVO -->
+      <div class="dash-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.55rem;"><span class="eyebrow-dot" aria-hidden="true"></span>Painel Executivo de Resultados</span>
+          <h1 style="font-size:clamp(1.65rem,1.2rem+1.7vw,2.5rem);">Dashboard da Pesquisa</h1>
+          <p id="dash-last-updated" style="font-size:0.86rem;color:var(--color-text-muted);margin-top:0.25rem;">Carregando dados...</p>
+        </div>
+
+        <div class="dash-export-bar no-print" role="group" aria-label="Exportar relatórios">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Exportar CSV</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Exportar JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-print-report">Imprimir</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf">Exportar PDF</button>
+        </div>
+      </div>
+
+      <!-- FILTROS GLOBAIS -->
+      <section class="dash-filters no-print" aria-label="Filtros do dashboard">
+        <div class="dash-filters__grid">
+          <div class="form-group">
+            <label class="form-label" for="dash-filter-restaurant" style="font-size:0.82rem;">Restaurante</label>
+            <select class="select" id="dash-filter-restaurant">
+              <option value="all">Todos os restaurantes</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dash-filter-solution" style="font-size:0.82rem;">Solução</label>
+            <select class="select" id="dash-filter-solution">
+              <option value="all">Todas as soluções</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dash-filter-category" style="font-size:0.82rem;">Categoria do restaurante</label>
+            <select class="select" id="dash-filter-category">
+              <option value="all">Todas as categorias</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="dash-filter-period" style="font-size:0.82rem;">Período de votação</label>
+            <select class="select" id="dash-filter-period">
+              <option value="all">Todo o período</option>
+              <option value="7d">Últimos 7 dias</option>
+              <option value="30d">Últimos 30 dias</option>
+              <option value="custom">Período personalizado</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <button type="button" class="btn btn-secondary btn-block" id="dash-clear-filters">Limpar filtros</button>
+          </div>
+        </div>
+
+        <div id="dash-custom-dates" class="form-grid-2" style="display:none;margin-top:0.85rem;">
+          <div class="form-group">
+            <label class="form-label" for="dash-date-from" style="font-size:0.82rem;">Data inicial</label>
+            <input class="input" id="dash-date-from" type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dash-date-to" style="font-size:0.82rem;">Data final</label>
+            <input class="input" id="dash-date-to" type="date">
+          </div>
+        </div>
+
+        <div class="active-filters-bar is-hidden" id="active-filters-bar" aria-live="polite"></div>
+      </section>
+
+      <!-- 7.1 CARDS DE INDICADORES PRINCIPAIS -->
+      <section class="dash-kpis" id="dash-kpis-section" aria-label="Indicadores principais">
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Restaurantes participantes</span>
+            <span class="kpi-card__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </span>
+          </div>
+          <strong class="kpi-card__value tabular" id="kpi-restaurants">0</strong>
+          <span class="kpi-card__sub">Únicos com votos válidos</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Total de avaliações</span>
+            <span class="kpi-card__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="kpi-card__value tabular" id="kpi-votes">0</strong>
+          <span class="kpi-card__sub">Votos válidos no recorte</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Média geral de interesse</span>
+            <span class="kpi-card__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="kpi-card__value tabular" id="kpi-avg">—</strong>
+          <span class="kpi-card__sub">Escala de 1 a 5 estrelas</span>
+        </article>
+
+        <article class="kpi-card kpi-card--primary">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Solução mais bem avaliada</span>
+            <span class="kpi-card__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="kpi-card__value kpi-card__value--sm" id="kpi-top-rated">—</strong>
+          <span class="kpi-card__sub" id="kpi-top-rated-sub">Sem avaliações ainda</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Maior adesão (4–5★)</span>
+            <span class="kpi-card__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="kpi-card__value tabular" id="kpi-top-adhesion">0</strong>
+          <span class="kpi-card__sub" id="kpi-top-adhesion-sub">Restaurantes com 4 ou 5★</span>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Projetos prioritários</span>
+            <span class="kpi-card__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </span>
+          </div>
+          <strong class="kpi-card__value tabular" id="kpi-priority">0</strong>
+          <span class="kpi-card__sub" id="kpi-priority-sub">Média igual ou superior a 4,0</span>
+        </article>
+      </section>
+
+      <!-- ESTADO VAZIO HONESTO (quando não há votos reais registrados) -->
+      <section class="empty-state" id="dash-empty-state" style="display:none;">
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18"></path>
+            <path d="M18 17V9"></path>
+            <path d="M13 17V5"></path>
+            <path d="M8 17v-3"></path>
+          </svg>
+        </div>
+        <h2>Ainda não há avaliações registradas</h2>
+        <p style="max-width:560px;">
+          Para garantir credibilidade, este painel <strong>não exibe dados fictícios como resultados reais</strong>. Registre a primeira avaliação na página de Soluções para gerar os gráficos automaticamente.
+        </p>
+        <div class="empty-state__actions">
+          <a href="solucoes.html#avaliacao" class="btn btn-primary">Avaliar as 12 soluções</a>
+          <button type="button" class="btn btn-secondary" id="empty-demo-test-action" style="display:none;">Simular dados de teste (apenas demonstração)</button>
+        </div>
+      </section>
+
+      <!-- ESTADO VAZIO FILTRADO (quando existem votos no banco, mas o recorte selecionado retorna 0) -->
+      <section class="empty-state is-hidden" id="dash-filtered-empty">
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </div>
+        <h2>Nenhuma avaliação neste recorte</h2>
+        <p class="text-body-md">Os filtros aplicados não encontraram votos correspondentes. Limpe ou ajuste os filtros para visualizar os resultados.</p>
+        <div class="empty-state__actions">
+          <button type="button" class="btn btn-primary" id="btn-filtered-clear">Limpar filtros</button>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO PRINCIPAL DO DASHBOARD (exibido quando há votos) -->
+      <div id="dash-content">
+        <!-- GRÁFICOS -->
+        <section class="charts-grid" id="dash-charts-section" aria-label="Visualizações gráficas">
+          <!-- GRÁFICO 1 — RANKING -->
+          <article class="card chart-card">
+            <div class="chart-card__header">
+              <div>
+                <h3>Ranking das 12 soluções</h3>
+                <p class="chart-card__sub">Média de estrelas (1 a 5), ordenada da maior para a menor. A líder aparece destacada em vermelho.</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box--tall">
+              <canvas id="chart-ranking" aria-label="Gráfico de barras horizontais com ranking das 12 soluções"></canvas>
+            </div>
+          </article>
+
+          <!-- GRÁFICO 2 — DISTRIBUIÇÃO -->
+          <article class="card chart-card">
+            <div class="chart-card__header">
+              <div>
+                <h3>Distribuição das avaliações</h3>
+                <p class="chart-card__sub">Quantidade de votos recebidos para cada nota de 1 a 5 estrelas.</p>
+              </div>
+              <div class="chart-card__control no-print">
+                <label class="sr-only" for="chart-dist-solution">Filtrar distribuição por solução</label>
+                <select class="select" id="chart-dist-solution" style="min-height:38px;font-size:0.85rem;"></select>
+              </div>
+            </div>
+            <div class="chart-box chart-box--tall">
+              <canvas id="chart-distribution" aria-label="Gráfico de distribuição de notas de 1 a 5 estrelas"></canvas>
+            </div>
+          </article>
+
+          <!-- GRÁFICO 3 — INTERESSE (4–5★) -->
+          <article class="card chart-card">
+            <div class="chart-card__header">
+              <div>
+                <h3>Interesse por solução (% com 4 ou 5★)</h3>
+                <p class="chart-card__sub">Percentual de avaliações positivas por número da solução. Passe o cursor para ver quantidade absoluta.</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-interest" aria-label="Gráfico de percentual de interesse positivo por solução"></canvas>
+            </div>
+          </article>
+
+          <!-- GRÁFICO 4 — COMPARAÇÃO ENTRE RESTAURANTES -->
+          <article class="card chart-card">
+            <div class="chart-card__header">
+              <div>
+                <h3>Comparação entre restaurantes</h3>
+                <p class="chart-card__sub" id="comp-chart-sub">Média geral de avaliação registrada por cada restaurante.</p>
+              </div>
+              <div class="chart-card__control no-print">
+                <label class="sr-only" for="chart-comp-solution">Selecionar solução para comparação</label>
+                <select class="select" id="chart-comp-solution" style="min-height:38px;font-size:0.85rem;"></select>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chart-comparison" aria-label="Gráfico comparando avaliações entre restaurantes"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <!-- 7.6 TABELA DE RESULTADOS -->
+        <section class="card mb-lg" id="dash-table-section" aria-label="Tabela detalhada de resultados">
+          <div class="table-toolbar">
+            <div>
+              <h3 class="card-title-md">Tabela consolidada de resultados</h3>
+              <p class="text-muted-sm">Clique nos cabeçalhos para ordenar por qualquer coluna.</p>
+            </div>
+            <div class="no-print" style="width:100%;max-width:300px;">
+              <label class="sr-only" for="table-search">Filtrar tabela</label>
+              <input class="input" id="table-search" type="search" placeholder="Filtrar solução na tabela..." style="min-height:38px;">
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-sticky-rank"><button type="button" class="sort-btn is-sorted" data-sort-key="rank" aria-sort="ascending">Pos. ▲</button></th>
+                  <th class="col-sticky-title"><button type="button" class="sort-btn" data-sort-key="title">Solução ⇅</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="total">Votos ⇅</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="avg">Média ⇅</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="positivePct">% Positivas ⇅</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="c1">1★</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="c2">2★</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="c3">3★</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="c4">4★</button></th>
+                  <th><button type="button" class="sort-btn" data-sort-key="c5">5★</button></th>
+                </tr>
+              </thead>
+              <tbody id="results-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7.7 RELATÓRIO INDIVIDUAL POR RESTAURANTE -->
+        <section class="card" id="dash-individual-section" aria-label="Relatório individual por restaurante">
+          <div class="table-toolbar">
+            <div>
+              <h3 class="card-title-md">Relatório individual por restaurante</h3>
+              <p class="text-muted-sm">Comentários só são exibidos quando autorizados pelo participante (LGPD).</p>
+            </div>
+            <div class="cluster-wrap no-print">
+              <label class="sr-only" for="report-restaurant-select">Selecionar restaurante</label>
+              <select class="select" id="report-restaurant-select" style="min-height:40px;min-width:220px;"></select>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-print-individual">Imprimir relatório</button>
+            </div>
+          </div>
+          <div id="individual-report-content"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v14"></path>
+                <path d="M14 8h4l3 4v5h-3"></path>
+                <circle cx="7.5" cy="17.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">Delivery <span>Independente</span></span>
+              <span class="brand-sub">Jurerê Internacional</span>
+            </span>
+          </div>
+          <p>“Mais autonomia para os restaurantes. Mais liberdade para o consumidor. Um delivery mais inteligente.”</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">O Problema</a></li>
+            <li><a href="solucoes.html">Soluções (12 propostas)</a></li>
+            <li><a href="dashboard.html">Dashboard de Resultados</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Governança & Privacidade</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-admin>Área Administrativa</button></li>
+            <li><span style="color:rgba(255,248,231,0.68);font-size:0.84rem;">Resultados agregados por padrão, em conformidade com a LGPD.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Delivery Independente — Jurerê Internacional, Florianópolis/SC.</span>
+        <span>Painel dinâmico atualizado automaticamente após novos votos.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

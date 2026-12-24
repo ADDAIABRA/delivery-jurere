@@ -1,0 +1,27 @@
+# Dependências e ambiente
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# Configurações locais sensíveis (nunca commitar chaves privadas)
+assets/js/supabase.local.js
+
+# Arquivos de sistema e editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Saídas temporárias
+*.tmp
+*.bak
+
+# Estado local do Netlify CLI
+.netlify/
+.netlify
+
+# Rascunho local (não publicar no repositório)
+rascunho/

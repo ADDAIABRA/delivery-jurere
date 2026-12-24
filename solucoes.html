@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Independente — Jurerê Internacional | 12 Soluções</title>
+  <meta name="description" content="Explore 12 propostas inovadoras para reduzir custos e dependência de marketplaces em Jurerê Internacional e avalie cada iniciativa com notas de 1 a 5 estrelas.">
+  <meta property="og:title" content="12 Soluções — Delivery Independente Jurerê Internacional">
+  <meta property="og:description" content="Avalie propostas de logística compartilhada, marketplace local, fidelidade colaborativa e muito mais.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- HEADER STICKY -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Delivery Independente — Jurerê Internacional, página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v14"></path>
+            <path d="M14 8h4l3 4v5h-3"></path>
+            <circle cx="7.5" cy="17.5" r="2.5"></circle>
+            <circle cx="17.5" cy="17.5" r="2.5"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Delivery <span>Independente</span></span>
+          <span class="brand-sub">Jurerê Internacional</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">O Problema</a>
+        <a href="solucoes.html" class="nav-link is-active" aria-current="page">Soluções</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="dashboard.html" class="btn btn-accent btn-sm nav-cta-mobile">Ver resultados</a>
+      </nav>
+
+      <a href="dashboard.html" class="btn btn-accent btn-sm header-cta">Ver resultados</a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu de navegação">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="system-banners"></div>
+
+  <main id="conteudo-principal">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__inner">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Consulta Colaborativa • 12 Propostas</span>
+          <h1>Soluções propostas para avaliação</h1>
+          <p class="section-lead">
+            Avalie individualmente cada iniciativa de 1 a 5 estrelas conforme o potencial real para o seu restaurante. As notas consolidadas definem as prioridades da rede em Jurerê Internacional.
+          </p>
+        </div>
+
+        <div class="steps-strip">
+          <div class="step-pill">
+            <span class="step-pill__num">1</span>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Identifique seu restaurante</strong>
+              <span style="font-size:0.8rem;color:var(--color-text-muted);">Sem CPF ou dados financeiros</span>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-pill__num">2</span>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Avalie cada proposta</strong>
+              <span style="font-size:0.8rem;color:var(--color-text-muted);">Notas de 1 a 5★ + comentário opcional</span>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-pill__num">3</span>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Acompanhe o ranking</strong>
+              <span style="font-size:0.8rem;color:var(--color-text-muted);">Resultados consolidados no Dashboard</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA COMPACTA STICKY DE PROGRESSO (ativada ao rolar) -->
+    <div class="sticky-progress-bar no-print" id="sticky-progress-bar" aria-live="polite">
+      <div class="container sticky-progress-bar__inner">
+        <span class="sticky-progress-bar__label tabular" id="sticky-progress-label">0 de 12 avaliadas</span>
+        <div class="sticky-progress-bar__track" aria-hidden="true">
+          <div class="progress-fill" id="sticky-progress-fill"></div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-jump-next-pending">Ir para pendente</button>
+      </div>
+    </div>
+
+    <section class="section section-compact-top" id="avaliacao">
+      <div class="container">
+        <!-- BARRA DO PARTICIPANTE + PROGRESSO -->
+        <div class="participant-panel" id="participant-bar" aria-live="polite"></div>
+
+        <!-- BANNER DE CONCLUSÃO (12/12) -->
+        <div class="completion-banner is-hidden" id="completion-banner" role="status">
+          <div>
+            <strong>Parabéns! Você avaliou todas as 12 soluções.</strong>
+            <span>Você ainda pode ajustar qualquer nota enquanto a pesquisa estiver aberta.</span>
+          </div>
+          <a href="dashboard.html" class="btn btn-accent btn-sm">Ver resultados no Dashboard</a>
+        </div>
+
+        <!-- LEGENDA DA ESCALA -->
+        <div class="card" style="padding:0.9rem 1.1rem;margin-bottom:1.25rem;background:var(--color-bg-soft);">
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;font-size:0.83rem;">
+            <strong style="color:var(--color-text);">Escala de avaliação:</strong>
+            <span><strong>1★</strong> Pouco interessante</span>
+            <span><strong>2★</strong> Interesse baixo</span>
+            <span><strong>3★</strong> Interesse moderado</span>
+            <span><strong>4★</strong> Muito interessante</span>
+            <span><strong>5★</strong> Prioridade máxima</span>
+          </div>
+        </div>
+
+        <!-- FILTROS E BUSCA -->
+        <div class="filter-bar">
+          <div class="filter-chips" role="group" aria-label="Filtrar soluções por área">
+            <button type="button" class="chip is-active" data-sol-group="todas">Todas as 12</button>
+            <button type="button" class="chip" data-sol-group="logistica">Logística & Operação</button>
+            <button type="button" class="chip" data-sol-group="tecnologia">Tecnologia & Marketplace</button>
+            <button type="button" class="chip" data-sol-group="fidelizacao">Fidelização & Marketing</button>
+            <button type="button" class="chip" data-sol-group="recorrencia">Recorrência & Corporativo</button>
+            <button type="button" class="chip" data-sol-group="cooperacao">Cooperação</button>
+          </div>
+          <div class="filter-controls-row">
+            <label class="sr-only" for="sol-search">Buscar solução</label>
+            <input class="input" id="sol-search" type="search" placeholder="Buscar por nome, número ou palavra-chave...">
+            <label class="sr-only" for="sol-status-filter">Filtrar por status de avaliação</label>
+            <select class="select" id="sol-status-filter">
+              <option value="todas">Status: todas as soluções</option>
+              <option value="pendentes">Apenas pendentes</option>
+              <option value="avaliadas">Apenas já avaliadas</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- GRID DAS 12 SOLUÇÕES (renderizado dinamicamente por voting.js) -->
+        <div class="solutions-grid" id="solutions-grid" aria-live="polite">
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+        </div>
+
+        <!-- CTA FINAL DA PÁGINA -->
+        <div class="impact-band reveal" style="margin-top:2.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;">
+          <div style="max-width:600px;">
+            <h2 style="font-size:clamp(1.35rem,1.1rem+0.9vw,1.85rem);">Pronto para ver a visão coletiva?</h2>
+            <p style="margin-top:0.4rem;">Suas avaliações são contabilizadas imediatamente nos gráficos, ranking e relatórios executivos do Dashboard.</p>
+          </div>
+          <a href="dashboard.html" class="btn btn-accent btn-lg">Ver resultados no Dashboard</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v14"></path>
+                <path d="M14 8h4l3 4v5h-3"></path>
+                <circle cx="7.5" cy="17.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">Delivery <span>Independente</span></span>
+              <span class="brand-sub">Jurerê Internacional</span>
+            </span>
+          </div>
+          <p>“Mais autonomia para os restaurantes. Mais liberdade para o consumidor. Um delivery mais inteligente.”</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">O Problema</a></li>
+            <li><a href="solucoes.html">Soluções (12 propostas)</a></li>
+            <li><a href="dashboard.html">Dashboard de Resultados</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Governança & Privacidade</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-open-admin>Área Administrativa</button></li>
+            <li><span style="color:rgba(255,248,231,0.68);font-size:0.84rem;">Comentários exibidos publicamente apenas com autorização expressa.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Delivery Independente — Jurerê Internacional, Florianópolis/SC.</span>
+        <span>Avaliações editáveis enquanto o período de pesquisa estiver aberto.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/voting.js"></script>
+</body>
+</html>
