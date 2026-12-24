@@ -60,12 +60,25 @@
   <main id="conteudo-principal">
     <section class="page-hero">
       <div class="container">
-        <div class="page-hero__inner">
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Consulta Colaborativa • 12 Propostas</span>
-          <h1>Soluções propostas para avaliação</h1>
-          <p class="section-lead">
-            Avalie individualmente cada iniciativa de 1 a 5 estrelas conforme o potencial real para o seu restaurante. As notas consolidadas definem as prioridades da rede em Jurerê Internacional.
-          </p>
+        <div class="cluster-between" style="align-items:flex-end;">
+          <div class="page-hero__inner">
+            <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Consulta Colaborativa • 12 Propostas</span>
+            <h1>Soluções propostas para avaliação</h1>
+            <p class="section-lead">
+              Avalie individualmente cada iniciativa de 1 a 5 estrelas conforme o potencial real para o seu restaurante. As notas consolidadas definem as prioridades da rede em Jurerê Internacional.
+            </p>
+          </div>
+          <div class="no-print">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-solutions-pdf">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <polyline points="9 15 12 18 15 15"></polyline>
+              </svg>
+              Exportar PDF
+            </button>
+          </div>
         </div>
 
         <div class="steps-strip">
@@ -171,6 +184,9 @@
         </div>
       </div>
     </section>
+
+    <!-- RELATÓRIO DE IMPRESSÃO / PDF (visível exclusivamente em @media print) -->
+    <div id="solutions-print-report" class="solutions-print-report" aria-hidden="true"></div>
   </main>
 
   <footer class="site-footer">

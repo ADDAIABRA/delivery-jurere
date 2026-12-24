@@ -966,6 +966,63 @@
     }
   }
 
+  function preparePrintCharts() {
+    Object.values(charts).forEach((chart) => {
+      if (!chart || !chart.canvas) return;
+      const box = chart.canvas.parentElement;
+      if (!box) return;
+      try {
+        // Garante que o canvas esteja renderizado com nitidez antes da captura
+        chart.draw();
+        const dataUrl = chart.toBase64Image('image/png', 1);
+        let img = box.querySelector('.print-chart-img');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'print-chart-img';
+          img.alt = chart.canvas.getAttribute('aria-label') || 'Gráfico do dashboard';
+          box.appendChild(img);
+        }
+        img.src = dataUrl;
+        box.classList.add('has-print-img');
+      } catch (err) {
+        console.warn('Falha ao capturar gráfico para impressão:', err);
+      }
+    });
+  }
+
+  function cleanupPrintState() {
+    document.querySelectorAll('.chart-box.has-print-img').forEach((box) => {
+      box.classList.remove('has-print-img');
+      const img = box.querySelector('.print-chart-img');
+      if (img) img.remove();
+    });
+    document.body.classList.remove('print-individual-only');
+
+    const printTitle = document.querySelector('.print-only h1');
+    if (printTitle) {
+      printTitle.textContent = 'Relatório Executivo — Delivery Independente (Jurerê Internacional)';
+    }
+  }
+
+  function triggerPrint({ individualOnly = false } = {}) {
+    cleanupPrintState();
+    const printTitle = document.querySelector('.print-only h1');
+    if (individualOnly) {
+      document.body.classList.add('print-individual-only');
+      const rest = raw.restaurants.find((r) => r.id === filters.reportRestaurantId);
+      if (printTitle && rest) {
+        printTitle.textContent = `Relatório Individual — ${rest.name}`;
+      }
+    }
+    preparePrintCharts();
+    // Dá um frame para o navegador aplicar as imagens estáticas antes de abrir o diálogo de impressão
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.print();
+      });
+    });
+  }
+
   function bindControls() {
     const on = (id, evt, fn) => {
       const el = document.getElementById(id);
@@ -1053,17 +1110,17 @@
 
     on('btn-export-csv', 'click', exportCSV);
     on('btn-export-json', 'click', exportJSON);
-    on('btn-export-pdf', 'click', () => window.print());
-    on('btn-print-report', 'click', () => window.print());
+    on('btn-export-pdf', 'click', () => triggerPrint({ individualOnly: false }));
+    on('btn-print-report', 'click', () => triggerPrint({ individualOnly: false }));
     on('btn-filtered-clear', 'click', () => {
       const clearBtn = document.getElementById('dash-clear-filters');
       if (clearBtn) clearBtn.click();
     });
-    on('btn-print-individual', 'click', () => {
-      document.body.classList.add('print-individual-only');
-      window.print();
-      setTimeout(() => document.body.classList.remove('print-individual-only'), 400);
-    });
+    on('btn-print-individual', 'click', () => triggerPrint({ individualOnly: true }));
+
+    // Também protege impressões disparadas via Ctrl+P / menu do navegador
+    window.addEventListener('beforeprint', preparePrintCharts);
+    window.addEventListener('afterprint', cleanupPrintState);
 
     on('empty-demo-test-action', 'click', async () => {
       await window.DeliveryDB.loadDemoTestDataset();

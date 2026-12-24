@@ -1052,11 +1052,188 @@
     }
   }
 
+  function buildSolutionsPrintReport() {
+    const container = document.getElementById('solutions-print-report');
+    if (!container || !state.solutions.length) return;
+
+    const { escapeHtml, formatDateTime } = window.DeliveryApp;
+    const session = getSession();
+    const generatedAt = formatDateTime(new Date().toISOString());
+    const participantLine = session
+      ? session.is_anonymous
+        ? `Participante: Anônimo${session.category && session.category !== 'Não informado' ? ` (${session.category})` : ''}`
+        : `Restaurante: ${session.name} (${session.category})`
+      : 'Documento de consulta pública (sem identificação selecionada)';
+
+    // Parte 1: Resumo em cards (todas as 12 soluções)
+    const summaryCardsHtml = state.solutions
+      .map((sol) => {
+        const vote = state.myVotes.get(sol.id);
+        return `
+          <article class="spr-summary-card">
+            <div class="spr-summary-card__top">
+              <span class="spr-code">SOLUÇÃO ${escapeHtml(sol.code)}</span>
+              <span class="spr-cat">${escapeHtml(sol.category)}</span>
+            </div>
+            <h3>${escapeHtml(sol.title)}</h3>
+            <p>${escapeHtml(sol.description)}</p>
+            <div class="spr-summary-card__meta">
+              <span>Complexidade: <strong>${escapeHtml(sol.complexity || 'Média')}</strong></span>
+              <span>Cooperação: <strong>${escapeHtml(sol.cooperation_potential || 'Alto')}</strong></span>
+              ${vote ? `<span class="spr-vote">Sua nota: <strong>${vote.rating}★</strong></span>` : ''}
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    // Parte 2: Fichas completas detalhadas (mesmos dados do modal "Ver detalhes")
+    const detailedHtml = state.solutions
+      .map((sol) => {
+        const extra = SOLUTION_DETAILS[sol.id] || {};
+        const vote = state.myVotes.get(sol.id);
+        const howItems = (sol.how_it_works || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+        const benItems = (sol.benefits || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+
+        let exampleHtml = '';
+        if (extra.exampleTable) {
+          const thead = extra.exampleTable.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('');
+          const tbody = extra.exampleTable.rows
+            .map((row) => `<tr><td>${escapeHtml(row[0])}</td><td class="tabular"><strong>${escapeHtml(row[1])}</strong></td></tr>`)
+            .join('');
+          exampleHtml = `
+            <div class="spr-box spr-box--accent">
+              <h4>${escapeHtml(extra.exampleTitle || 'Exemplo ilustrativo')}</h4>
+              <table class="spr-table">
+                <thead><tr>${thead}</tr></thead>
+                <tbody>${tbody}</tbody>
+              </table>
+              ${extra.exampleNote ? `<p>${escapeHtml(extra.exampleNote)}</p>` : ''}
+            </div>
+          `;
+        } else if (extra.exampleList && extra.exampleList.length) {
+          exampleHtml = `
+            <div class="spr-box spr-box--accent">
+              <h4>${escapeHtml(extra.exampleTitle || 'Como funciona em detalhe')}</h4>
+              <ul>${extra.exampleList.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+              ${extra.exampleNote ? `<p>${escapeHtml(extra.exampleNote)}</p>` : ''}
+            </div>
+          `;
+        }
+
+        const considerationsHtml = extra.considerations && extra.considerations.length
+          ? `
+            <div class="spr-box spr-box--caution">
+              <h4>Pontos de atenção e requisitos</h4>
+              <ul>${extra.considerations.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="spr-detail-card">
+            <header class="spr-detail-header">
+              <div class="spr-summary-card__top">
+                <span class="spr-code">SOLUÇÃO ${escapeHtml(sol.code)}</span>
+                <span class="spr-cat">${escapeHtml(sol.category)}${extra.pillar ? ` • ${escapeHtml(extra.pillar)}` : ''}</span>
+                ${vote ? `<span class="spr-vote">Nota registrada: <strong>${vote.rating}★</strong></span>` : ''}
+              </div>
+              <h3>${escapeHtml(sol.title)}</h3>
+              <p class="spr-vision">${escapeHtml(extra.vision || sol.description)}</p>
+            </header>
+
+            <div class="spr-kpis">
+              <div><span>Complexidade estimada</span><strong>${escapeHtml(sol.complexity || 'Média')}</strong></div>
+              <div><span>Potencial de cooperação</span><strong>${escapeHtml(sol.cooperation_potential || 'Alto')}</strong></div>
+              <div><span>Categoria</span><strong>${escapeHtml(sol.category)}</strong></div>
+            </div>
+
+            <div class="spr-two-col">
+              <div class="spr-box">
+                <h4>Como funcionaria na prática</h4>
+                <ul>${howItems || '<li>A detalhar em conjunto com os restaurantes participantes.</li>'}</ul>
+              </div>
+              <div class="spr-box">
+                <h4>Benefícios esperados</h4>
+                <ul>${benItems || '<li>Maior autonomia e eficiência operacional.</li>'}</ul>
+              </div>
+            </div>
+
+            ${exampleHtml}
+
+            ${extra.idealFor ? `<div class="spr-box"><h4>Ideal para</h4><p>${escapeHtml(extra.idealFor)}</p></div>` : ''}
+
+            ${considerationsHtml}
+
+            ${extra.nextStep ? `<div class="spr-box"><h4>Próximo passo sugerido (validação rápida)</h4><p>${escapeHtml(extra.nextStep)}</p></div>` : ''}
+
+            ${
+              vote && vote.comment
+                ? `<div class="spr-box spr-box--accent"><h4>Comentário registrado</h4><p>“${escapeHtml(vote.comment)}”</p></div>`
+                : ''
+            }
+          </article>
+        `;
+      })
+      .join('');
+
+    container.innerHTML = `
+      <header class="spr-cover">
+        <h1>Delivery Independente — Jurerê Internacional</h1>
+        <p class="spr-cover__sub">Catálogo Executivo das ${state.solutions.length} Soluções Propostas</p>
+        <p class="spr-cover__slogan">“Mais autonomia para os restaurantes. Mais liberdade para o consumidor. Um delivery mais inteligente.”</p>
+        <p class="spr-cover__meta">Gerado em: ${escapeHtml(generatedAt)} • ${escapeHtml(participantLine)}</p>
+      </header>
+
+      <section class="spr-section">
+        <h2 class="spr-section-title">Parte 1 — Resumo das ${state.solutions.length} soluções</h2>
+        <div class="spr-summary-grid">${summaryCardsHtml}</div>
+      </section>
+
+      <section class="spr-section spr-section--details">
+        <h2 class="spr-section-title">Parte 2 — Soluções detalhadas</h2>
+        <div class="spr-detail-list">${detailedHtml}</div>
+      </section>
+    `;
+
+    document.body.classList.add('printing-solutions');
+  }
+
+  function cleanupSolutionsPrintReport() {
+    document.body.classList.remove('printing-solutions');
+    const container = document.getElementById('solutions-print-report');
+    if (container) container.innerHTML = '';
+  }
+
+  function exportSolutionsPDF() {
+    if (!state.solutions.length) {
+      window.DeliveryApp.showToast('Aguarde o carregamento das soluções antes de exportar.', 'info');
+      return;
+    }
+    buildSolutionsPrintReport();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        window.print();
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('solutions-grid')) return;
     bindFilters();
     initStickyProgressObserver();
     loadData();
+
+    const exportBtn = document.getElementById('btn-export-solutions-pdf');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', exportSolutionsPDF);
+    }
+    window.addEventListener('beforeprint', () => {
+      if (!document.body.classList.contains('printing-solutions')) {
+        buildSolutionsPrintReport();
+      }
+    });
+    window.addEventListener('afterprint', cleanupSolutionsPrintReport);
 
     window.addEventListener('dij:session-changed', () => loadData());
     window.addEventListener('dij:settings-changed', () => loadData());

@@ -2681,59 +2681,143 @@ textarea {
 /* ==========================================================================
    IMPRESSÃO / EXPORTAÇÃO PDF
    ========================================================================== */
+.print-chart-img {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
 @media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
   body {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
     background: #ffffff !important;
-    color: #000000 !important;
-    font-size: 11pt;
+    background-image: none !important;
+    color: #1F1F1F !important;
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  main {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .site-header,
   .site-footer,
   .status-banner,
+  .dash-header,
   .dash-export-bar,
   .dash-filters,
   .empty-state__actions,
   .toast-container,
   .modal-backdrop,
+  .mobile-bottom-nav,
+  .sticky-progress-bar,
   .no-print {
     display: none !important;
   }
 
   .print-only {
     display: block !important;
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid #C62828;
+    margin-bottom: 10pt;
+    padding-bottom: 8pt;
+    border-bottom: 2.5pt solid #C62828;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .print-only h1 {
+    font-size: 16pt !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    color: #C62828 !important;
+  }
+
+  .print-only p {
+    font-size: 8.5pt !important;
+    color: #464038 !important;
+    margin-top: 4pt !important;
   }
 
   .container {
+    width: 100% !important;
     max-width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
   }
 
-  .card,
-  .kpi-card,
-  .table-scroll {
-    box-shadow: none !important;
+  .dash-kpis {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+    margin-bottom: 10pt !important;
     break-inside: avoid;
     page-break-inside: avoid;
-    border-color: #cccccc !important;
   }
 
-  .dash-kpis {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 0.6rem !important;
+  .card,
+  .kpi-card {
+    background: #FFFDF7 !important;
+    border: 0.75pt solid #D1BC8A !important;
+    border-radius: 6pt !important;
+    padding: 8pt 10pt !important;
+    margin: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    overflow: hidden !important;
   }
 
-  .charts-grid {
-    grid-template-columns: 1fr 1fr !important;
+  .kpi-card {
+    padding: 7pt 9pt !important;
+  }
+
+  .kpi-card__icon {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .kpi-card__label {
+    font-size: 7.5pt !important;
+  }
+
+  .kpi-card__value {
+    font-size: 13pt !important;
+  }
+
+  .kpi-card__value--sm {
+    font-size: 9.5pt !important;
+  }
+
+  .kpi-card__sub {
+    font-size: 7pt !important;
   }
 
   .kpi-card--primary {
     background: #FFF8E7 !important;
     color: #1F1F1F !important;
-    border: 2px solid #C62828 !important;
+    border: 1.5pt solid #C62828 !important;
   }
 
   .kpi-card--primary .kpi-card__label,
@@ -2745,9 +2829,106 @@ textarea {
     color: #C62828 !important;
   }
 
+  /* Gráficos em coluna única limpa (zero sobreposição entre canvases!) */
+  .charts-grid {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .chart-card {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 10pt 0 !important;
+    padding: 9pt 10pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .chart-card__header {
+    margin-bottom: 6pt !important;
+    gap: 2pt !important;
+  }
+
+  .chart-card__header h3 {
+    font-size: 10.5pt !important;
+    margin: 0 !important;
+  }
+
+  .chart-card__sub {
+    font-size: 7.8pt !important;
+  }
+
+  .chart-box,
+  .chart-box--tall,
+  .chart-box--compact {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+
+  /* Usa imagem estática de alta nitidez no lugar do canvas ao imprimir */
+  .chart-box.has-print-img canvas {
+    display: none !important;
+  }
+
+  .chart-box.has-print-img .print-chart-img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 92mm !important;
+    object-fit: contain !important;
+    margin: 0 auto !important;
+  }
+
+  .chart-box--tall.has-print-img .print-chart-img {
+    max-height: 102mm !important;
+  }
+
+  /* Tabela consolidada em nova área limpa */
+  #dash-table-section {
+    margin-top: 8pt !important;
+    margin-bottom: 10pt !important;
+    break-before: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table-toolbar {
+    margin-bottom: 6pt !important;
+    display: block !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+    border: 0.75pt solid #D1BC8A !important;
+    border-radius: 4pt !important;
+  }
+
   .data-table {
+    width: 100% !important;
     min-width: 0 !important;
-    font-size: 8.5pt !important;
+    font-size: 7.5pt !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+  }
+
+  .data-table thead {
+    display: table-header-group;
+  }
+
+  .data-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 4pt 5pt !important;
+    border-bottom: 0.5pt solid #E5D6B2 !important;
+    white-space: normal !important;
   }
 
   .data-table th.col-sticky-rank,
@@ -2756,11 +2937,54 @@ textarea {
   .data-table td.col-sticky-title {
     position: static !important;
     box-shadow: none !important;
+    background: transparent !important;
+    left: auto !important;
   }
 
-  .mobile-bottom-nav,
-  .sticky-progress-bar {
-    display: none !important;
+  .table-bar-cell {
+    min-width: 0 !important;
+    gap: 3pt !important;
+  }
+
+  .micro-bar {
+    min-width: 24px !important;
+    height: 5px !important;
+  }
+
+  .rank-badge {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 6.5pt !important;
+  }
+
+  /* Relatório individual em coluna única limpa */
+  #dash-individual-section {
+    display: block !important;
+    margin-top: 10pt !important;
+    break-before: page;
+    page-break-before: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-grid {
+    display: block !important;
+  }
+
+  .report-grid > div {
+    margin-bottom: 8pt !important;
+  }
+
+  .report-lists {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+  }
+
+  .report-item,
+  .report-comment {
+    padding: 4pt 6pt !important;
+    font-size: 8pt !important;
   }
 
   body.print-individual-only #dash-kpis-section,
@@ -2768,6 +2992,289 @@ textarea {
   body.print-individual-only #dash-table-section {
     display: none !important;
   }
+
+  body.print-individual-only #dash-individual-section {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    margin-top: 0 !important;
+  }
+
+  /* ========================================================================
+     EXPORTAÇÃO PDF DAS 12 SOLUÇÕES (Parte 1: Resumos | Parte 2: Detalhadas)
+     ======================================================================== */
+  body.printing-solutions .page-hero,
+  body.printing-solutions #avaliacao,
+  body.printing-solutions .sticky-progress-bar {
+    display: none !important;
+  }
+
+  body.printing-solutions .solutions-print-report {
+    display: block !important;
+  }
+
+  .spr-cover {
+    padding-bottom: 10pt;
+    margin-bottom: 12pt;
+    border-bottom: 2.5pt solid #C62828;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .spr-cover h1 {
+    font-size: 18pt !important;
+    color: #C62828 !important;
+    margin: 0 !important;
+  }
+
+  .spr-cover__sub {
+    font-family: var(--font-display);
+    font-size: 11.5pt !important;
+    font-weight: 700;
+    color: #1F1F1F !important;
+    margin-top: 3pt !important;
+  }
+
+  .spr-cover__slogan {
+    font-style: italic;
+    font-size: 8.5pt !important;
+    color: #464038 !important;
+    margin-top: 3pt !important;
+  }
+
+  .spr-cover__meta {
+    font-size: 8pt !important;
+    color: #685E51 !important;
+    margin-top: 6pt !important;
+  }
+
+  .spr-section-title {
+    font-size: 13pt !important;
+    color: #1F1F1F !important;
+    margin: 0 0 8pt 0 !important;
+    padding-bottom: 4pt;
+    border-bottom: 1.5pt solid #FFC300;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .spr-summary-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7pt !important;
+  }
+
+  .spr-summary-card {
+    background: #FFFDF7 !important;
+    border: 0.75pt solid #D1BC8A !important;
+    border-top: 2.5pt solid #C62828 !important;
+    border-radius: 5pt !important;
+    padding: 7pt 8pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .spr-summary-card__top {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4pt !important;
+    margin-bottom: 3pt !important;
+  }
+
+  .spr-code {
+    background: rgba(198, 40, 40, 0.1) !important;
+    color: #8F1B1B !important;
+    font-family: var(--font-display);
+    font-size: 6.8pt !important;
+    font-weight: 800;
+    padding: 1.5pt 4pt;
+    border-radius: 3pt;
+    letter-spacing: 0.03em;
+  }
+
+  .spr-cat {
+    font-size: 6.8pt !important;
+    font-weight: 700;
+    color: #464038 !important;
+    background: #F7EED7 !important;
+    padding: 1.5pt 4pt;
+    border-radius: 3pt;
+  }
+
+  .spr-vote {
+    font-size: 6.8pt !important;
+    font-weight: 700;
+    color: #8A6600 !important;
+    background: rgba(255, 195, 0, 0.25) !important;
+    padding: 1.5pt 4pt;
+    border-radius: 3pt;
+  }
+
+  .spr-summary-card h3 {
+    font-size: 9.2pt !important;
+    line-height: 1.25 !important;
+    margin: 0 0 3pt 0 !important;
+    color: #1F1F1F !important;
+  }
+
+  .spr-summary-card p {
+    font-size: 7.4pt !important;
+    line-height: 1.35 !important;
+    color: #464038 !important;
+    margin: 0 0 5pt 0 !important;
+  }
+
+  .spr-summary-card__meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5pt 8pt !important;
+    font-size: 7pt !important;
+    color: #464038 !important;
+    border-top: 0.5pt solid #E5D6B2;
+    padding-top: 3.5pt;
+  }
+
+  /* Quebra de página antes da Parte 2 (Detalhadas) */
+  .spr-section--details {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .spr-detail-list {
+    display: block !important;
+  }
+
+  .spr-detail-card {
+    background: #FFFDF7 !important;
+    border: 0.75pt solid #D1BC8A !important;
+    border-left: 3pt solid #C62828 !important;
+    border-radius: 6pt !important;
+    padding: 9pt 11pt !important;
+    margin-bottom: 10pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .spr-detail-header h3 {
+    font-size: 11.5pt !important;
+    margin: 2pt 0 3pt 0 !important;
+    color: #1F1F1F !important;
+  }
+
+  .spr-vision {
+    font-size: 8.2pt !important;
+    line-height: 1.4 !important;
+    color: #464038 !important;
+    margin: 0 0 6pt 0 !important;
+  }
+
+  .spr-kpis {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .spr-kpis > div {
+    background: #F7EED7 !important;
+    border: 0.5pt solid #E5D6B2 !important;
+    border-radius: 4pt !important;
+    padding: 4pt 6pt !important;
+  }
+
+  .spr-kpis span {
+    display: block;
+    font-size: 6.4pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #685E51 !important;
+  }
+
+  .spr-kpis strong {
+    font-size: 7.8pt !important;
+    color: #1F1F1F !important;
+  }
+
+  .spr-two-col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .spr-box {
+    background: #FFF8E7 !important;
+    border: 0.5pt solid #E5D6B2 !important;
+    border-radius: 4pt !important;
+    padding: 5.5pt 7pt !important;
+    margin-bottom: 5pt !important;
+  }
+
+  .spr-two-col .spr-box {
+    margin-bottom: 0 !important;
+  }
+
+  .spr-box--accent {
+    background: rgba(255, 195, 0, 0.16) !important;
+    border-color: rgba(138, 102, 0, 0.28) !important;
+  }
+
+  .spr-box--caution {
+    background: rgba(198, 40, 40, 0.05) !important;
+    border-color: rgba(198, 40, 40, 0.22) !important;
+  }
+
+  .spr-box h4 {
+    font-size: 7pt !important;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #C62828 !important;
+    margin: 0 0 3pt 0 !important;
+  }
+
+  .spr-box--accent h4 {
+    color: #8A6600 !important;
+  }
+
+  .spr-box p,
+  .spr-box li {
+    font-size: 7.5pt !important;
+    line-height: 1.35 !important;
+    color: #1F1F1F !important;
+    margin: 0 !important;
+  }
+
+  .spr-box ul {
+    margin: 0 !important;
+    padding-left: 11pt !important;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5pt;
+  }
+
+  .spr-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 7.4pt !important;
+    margin: 3pt 0 !important;
+    background: #FFFDF7 !important;
+  }
+
+  .spr-table th,
+  .spr-table td {
+    border: 0.5pt solid #D1BC8A !important;
+    padding: 3pt 5pt !important;
+    text-align: left !important;
+  }
+
+  .spr-table thead th {
+    background: #F7EED7 !important;
+    font-weight: 700 !important;
+  }
+}
+
+.solutions-print-report {
+  display: none;
 }
 
 /* ==========================================================================
